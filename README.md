@@ -1,2 +1,3 @@
-# ReforgeOS.github.io
-website for reforge os
+# ReforgeOS Website
+
+Official website for **ReforgeOS** (`https://reforgeos.github.io`).
