@@ -622,14 +622,6 @@ h1 {
 }
 
 /* Screenshots Showcase */
-.screenshots-section {
-  margin-top: 42px;
-}
-
-.section-head.compact {
-  margin-bottom: 20px;
-}
-
 .screenshots-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
