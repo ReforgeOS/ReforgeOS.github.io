@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReforgeOS — Pure Android 16 for Legacy &amp; Modern Devices</title>
-  <meta name="description" content="ReforgeOS is a clean, lightweight, Pure AOSP Android 16 custom ROM crafted to give beloved devices a fresh, fast, bloat-free life." />
+  <title>ReforgeOS — Expressive Android for Legacy &amp; Modern Devices</title>
+  <meta name="description" content="ReforgeOS (currently incubating as Dumpuseros on Android 16) brings depth-effect lockscreens, Nothing-style monochrome widgets, and lean performance to devices like Redmi Note 8 Pro (begonia)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='36' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ff7a3d'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='%2307090e'/%3E%3Crect x='2' y='2' width='32' height='32' rx='8' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M11 25V11h8.2c3.1 0 5.3 1.9 5.3 4.7 0 2.1-1.2 3.7-3.2 4.3L25 25h-3.6l-3.2-4.5H14.2V25H11Zm3.2-7.1h4.6c1.6 0 2.5-.8 2.5-2.1s-.9-2.1-2.5-2.1h-4.6v4.2Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -42,7 +43,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
           <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
         </svg>
-        <span>GitHub</span>
+        <span class="gh-label">GitHub</span>
       </a>
     </div>
   </header>
@@ -50,54 +51,118 @@
   <main class="container main-content">
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-panel active" role="tabpanel">
-      <div class="hero">
-        <div class="pill-badge">
-          <span class="dot"></span>
-          Android 16 &bull; Pure AOSP &bull; Vanilla
+      <div class="hero-split">
+        <div class="hero">
+          <div class="pill-badge">
+            <span class="dot"></span>
+            Android 16 Preview (Dumpuseros) &rarr; Android 17 (ReforgeOS)
+          </div>
+          <h1>
+            Legacy hardware,<br />
+            <span class="gradient-text">forged anew.</span>
+          </h1>
+          <p class="hero-sub">
+            Built to pair lean performance with expressive personalization: Flux-inspired depth lockscreens,
+            AOD support, and Nothing-style monochrome widgets—starting with the Xiaomi Redmi Note 8 Pro
+            (<code>begonia</code>).
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" data-tab-link="downloads">
+              Get Latest Build
+            </button>
+            <button class="btn secondary" data-tab-link="devices">
+              Supported Devices
+            </button>
+          </div>
         </div>
-        <h1>
-          Legacy hardware,<br />
-          <span class="gradient-text">forged anew.</span>
-        </h1>
-        <p class="hero-sub">
-          ReforgeOS is a clean, fast, zero-bloat Android 16 experience designed to breathe new life
-          into proven smartphones—starting with the Xiaomi Redmi Note 8 Pro (<code>begonia</code>).
-        </p>
-        <div class="hero-actions">
-          <button class="btn primary" data-tab-link="downloads">
-            Get ReforgeOS
-          </button>
-          <button class="btn secondary" data-tab-link="devices">
-            Supported Devices
-          </button>
-        </div>
+
+        <!-- Interactive Live Phone Preview -->
+        <aside class="phone-showcase" aria-label="Interactive ROM UI Preview">
+          <div class="phone-mode-switch" role="group" aria-label="Preview screen mode">
+            <button class="mode-pill active" data-preview="home">Homescreen</button>
+            <button class="mode-pill" data-preview="lock">Flux Lock</button>
+            <button class="mode-pill" data-preview="aod">AOD</button>
+          </div>
+
+          <div class="phone-frame" data-mode="home">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span id="sim-time-small">18:10</span>
+                <span>5G &bull; 87%</span>
+              </div>
+
+              <!-- Lock / AOD Clock View -->
+              <div class="preview-lock-layer">
+                <div class="flux-date" id="sim-date">TUE, 01 DEC</div>
+                <div class="flux-clock" id="sim-clock">18:10</div>
+                <div class="flux-depth-orb" aria-hidden="true"></div>
+                <div class="flux-hint">Depth Wallpaper &bull; Ambient Ready</div>
+              </div>
+
+              <!-- Homescreen Nothing-style Widgets View -->
+              <div class="preview-home-layer">
+                <div class="widget-card wide">
+                  <div class="widget-head">
+                    <span class="red-dot"></span>
+                    <span>DUMPUSEROS // BEGONIA</span>
+                  </div>
+                  <div class="widget-big-clock" id="sim-widget-clock">18:10</div>
+                  <div class="widget-sub" id="sim-widget-date">TUE, 01 DEC</div>
+                </div>
+
+                <div class="widget-row">
+                  <div class="widget-card square">
+                    <div class="widget-head">
+                      <span class="red-dot"></span>
+                      <span>POWER</span>
+                    </div>
+                    <div class="widget-stat">87%</div>
+                    <div class="widget-accent">ACTIVE</div>
+                  </div>
+                  <div class="widget-card square">
+                    <div class="widget-head">
+                      <span class="cyan-dot"></span>
+                      <span>BUILD</span>
+                    </div>
+                    <div class="widget-stat sm">A16&rarr;17</div>
+                    <div class="widget-sub">MT6785</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-pill-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <div class="stats-row">
         <div class="stat-card">
-          <span class="stat-value">Android 16</span>
-          <span class="stat-label">Pure AOSP Base</span>
+          <span class="stat-value">Android 16 &rarr; 17</span>
+          <span class="stat-label">Dumpuseros Now, ReforgeOS at A17</span>
         </div>
         <div class="stat-card">
-          <span class="stat-value">Vanilla</span>
-          <span class="stat-label">Zero Preinstalled Bloat</span>
+          <span class="stat-value">Flux + Widgets</span>
+          <span class="stat-label">Depth Lockscreen &amp; Dot UI</span>
         </div>
         <div class="stat-card">
           <span class="stat-value">100%</span>
-          <span class="stat-label">Open Source</span>
+          <span class="stat-label">Open Build Scripts &amp; Trees</span>
         </div>
         <div class="stat-card">
           <span class="stat-value">begonia</span>
-          <span class="stat-label">First Flagship Target</span>
+          <span class="stat-label">First Target Device</span>
         </div>
       </div>
 
       <div class="highlight-banner glass">
         <div>
-          <h3>Why ReforgeOS?</h3>
+          <h3>Roadmap: Dumpuseros &rarr; ReforgeOS</h3>
           <p>
-            No heavy skins, no telemetry, no unnecessary background services. Just crisp Material
-            design, snappy performance, and complete user control over GApps and customization.
+            Currently shipping Android 16 builds under <strong>Dumpuseros</strong> (AviumUI 16.2 + Lunaris repacks)
+            while upstream Android 17 device bring-up matures. Once Android 17 arrives on <code>begonia</code>,
+            the project officially rebrands to <strong>ReforgeOS</strong>.
           </p>
         </div>
         <button class="btn ghost" data-tab-link="features">Explore Features &rarr;</button>
@@ -107,46 +172,46 @@
     <!-- FEATURES TAB -->
     <section id="tab-features" class="tab-panel" role="tabpanel" hidden>
       <div class="section-head">
-        <span class="eyebrow">Philosophy &amp; Design</span>
-        <h2>Built for speed, clarity, and longevity</h2>
-        <p>Every choice in ReforgeOS focuses on keeping older and mid-range silicon feeling effortless.</p>
+        <span class="eyebrow">Design &amp; Features</span>
+        <h2>Expressive visuals without heavy bloat</h2>
+        <p>Crafted to look modern and fluid while keeping MediaTek Helio G90T silicon responsive.</p>
       </div>
 
       <div class="bento-grid">
         <article class="card glass">
-          <div class="icon-box amber">&#9889;</div>
-          <h3>Pure AOSP 16 Core</h3>
-          <p>Grounded directly in Android 16 without heavy OEM layers or cluttered system frameworks.</p>
+          <div class="icon-box amber">&#10024;</div>
+          <h3>Flux-Inspired Lockscreen</h3>
+          <p>Depth-aware lockscreen clocks, live shader/gradient wallpapers, and smooth lock-to-home transitions.</p>
         </article>
 
         <article class="card glass">
-          <div class="icon-box cyan">&#128737;</div>
-          <h3>Vanilla by Default</h3>
-          <p>Ships completely de-Googled out of the box. Stay private or flash your preferred GApps package.</p>
+          <div class="icon-box cyan">&#9201;</div>
+          <h3>Nothing-Style Widgets</h3>
+          <p>Bundled <code>DumpuserosWidgets</code> featuring monochrome dot-accent clock and live battery pills.</p>
         </article>
 
         <article class="card glass">
-          <div class="icon-box amber">&#128267;</div>
+          <div class="icon-box amber">&#127769;</div>
+          <h3>Ambient &amp; AOD Support</h3>
+          <p>Always-On Display and tap-to-wake ambient clocks enabled via device overlays (use tap/scheduled AOD on IPS panels).</p>
+        </article>
+
+        <article class="card glass">
+          <div class="icon-box cyan">&#9889;</div>
           <h3>Lean Memory Footprint</h3>
-          <p>Minimal background daemons mean more free RAM for apps, gaming, and smoother multitasking.</p>
-        </article>
-
-        <article class="card glass">
-          <div class="icon-box cyan">&#127912;</div>
-          <h3>Clean Material Aesthetic</h3>
-          <p>Cohesive stock Android 16 look with refined system defaults and thoughtful device overlays.</p>
+          <p>Zero heavy OEM background services, keeping free RAM high for daily apps and gaming.</p>
         </article>
 
         <article class="card glass">
           <div class="icon-box amber">&#128274;</div>
-          <h3>SELinux Enforcing</h3>
-          <p>Properly scoped vendor &amp; system SELinux policies for daily-driver security and stability.</p>
+          <h3>Clean SELinux &amp; EROFS</h3>
+          <p>EROFS read-only partitions with proper SELinux context preservation for fast boot and security.</p>
         </article>
 
         <article class="card glass">
           <div class="icon-box cyan">&#127760;</div>
-          <h3>Community Driven</h3>
-          <p>Transparent device trees, open issue tracking, and a welcoming home for legacy device maintainers.</p>
+          <h3>Open Tooling</h3>
+          <p>Public build workflows, tree adaptation scripts, and widget sources hosted transparently on GitHub.</p>
         </article>
       </div>
     </section>
@@ -160,7 +225,7 @@
       </div>
 
       <div class="device-toolbar">
-        <input id="device-search" type="search" placeholder="Search by device name or codename (e.g. begonia)..." aria-label="Search devices" />
+        <input id="device-search" type="search" placeholder="Search by device name, SoC, or codename (e.g. begonia)..." aria-label="Search devices" />
       </div>
 
       <div id="device-list" class="devices-grid">
@@ -175,8 +240,9 @@
           <div class="device-codename"><code>begonia</code></div>
           <dl class="spec-list">
             <div><dt>SoC</dt><dd>MediaTek Helio G90T (mt6785)</dd></div>
-            <div><dt>Android</dt><dd>16 (Pure AOSP)</dd></div>
-            <div><dt>Edition</dt><dd>Vanilla</dd></div>
+            <div><dt>Display</dt><dd>6.53&quot; FHD+ IPS LCD</dd></div>
+            <div><dt>Current Phase</dt><dd>Android 16 (Dumpuseros)</dd></div>
+            <div><dt>Target Phase</dt><dd>Android 17 (ReforgeOS)</dd></div>
             <div><dt>Maintainer</dt><dd>Harshit Sharma (hecker3432)</dd></div>
           </dl>
           <div class="device-actions">
@@ -185,7 +251,7 @@
           </div>
         </article>
 
-        <article class="device-card glass muted-card" data-search="upcoming new device contribute">
+        <article class="device-card glass muted-card" data-search="upcoming new device contribute universal">
           <div class="device-top">
             <div>
               <span class="device-oem">Expansion</span>
@@ -195,43 +261,46 @@
           </div>
           <div class="device-codename"><code>universal</code></div>
           <p class="card-desc">
-            ReforgeOS is expanding beyond <code>begonia</code>. Have a device you want to bring up or maintain?
-            Join the ReforgeOS organization on GitHub.
+            ReforgeOS is expanding beyond <code>begonia</code> as Android 17 bring-up stabilizes. Want to maintain
+            a device? Check our org and build scripts on GitHub.
           </p>
           <div class="device-actions">
             <a class="btn secondary small" href="https://github.com/ReforgeOS" target="_blank" rel="noopener">Visit ReforgeOS Org</a>
           </div>
         </article>
       </div>
+
+      <p id="device-empty" class="empty-state" hidden>No matching devices found. Try searching <code>begonia</code> or <code>mt6785</code>.</p>
     </section>
 
     <!-- DOWNLOADS TAB -->
     <section id="tab-downloads" class="tab-panel" role="tabpanel" hidden>
       <div class="section-head">
         <span class="eyebrow">Releases</span>
-        <h2>Download ReforgeOS</h2>
-        <p>Official flashable packages and recovery/boot images for supported devices.</p>
+        <h2>Download Builds</h2>
+        <p>Flashable ROM packages and companion files for supported devices.</p>
       </div>
 
       <div class="download-box glass">
         <div class="download-header">
           <div>
             <span class="device-oem">Xiaomi Redmi Note 8 Pro</span>
-            <h3>ReforgeOS for <code>begonia</code></h3>
+            <h3>Dumpuseros / ReforgeOS for <code>begonia</code></h3>
           </div>
           <span id="dl-tag" class="status-badge">Checking...</span>
         </div>
 
-        <p id="dl-summary" class="dl-summary">Fetching the latest release metadata...</p>
+        <p id="dl-summary" class="dl-summary">Fetching release metadata from GitHub...</p>
 
+        <div id="dl-notes" class="dl-notes" hidden></div>
         <div id="dl-assets" class="assets-list"></div>
 
         <div class="dl-footer">
           <a id="dl-primary" class="btn primary" href="https://github.com/hecker3432/dumpster-begonia/releases" target="_blank" rel="noopener">
             Open GitHub Releases
           </a>
-          <a class="btn secondary" href="https://github.com/hecker3432/dumpster-begonia/releases" target="_blank" rel="noopener">
-            View All Versions
+          <a class="btn secondary" href="https://github.com/hecker3432/dumpster-begonia" target="_blank" rel="noopener">
+            Source &amp; Build Scripts
           </a>
         </div>
       </div>
@@ -241,16 +310,21 @@
     <section id="tab-install" class="tab-panel" role="tabpanel" hidden>
       <div class="section-head">
         <span class="eyebrow">Flashing Guide</span>
-        <h2>How to Install ReforgeOS</h2>
-        <p>Follow these steps carefully before flashing your <code>begonia</code> device.</p>
+        <h2>How to Install on <code>begonia</code></h2>
+        <p>Follow every step carefully—MediaTek devices require matching recovery &amp; clean data wipes across ROM bases.</p>
+      </div>
+
+      <div class="warning-box glass">
+        <strong>Important for Redmi Note 8 Pro (<code>begonia</code>):</strong>
+        Switching from MIUI, HyperOS, or ColorOS ports requires <strong>Format Data</strong> (not just a cache wipe) to avoid encryption bootloops. Keep your recovery and MTK unbrick tools ready before flashing.
       </div>
 
       <div class="steps-list">
         <div class="step-card glass">
           <span class="step-num">01</span>
           <div>
-            <h3>Unlock Bootloader &amp; Backup</h3>
-            <p>Ensure your bootloader is unlocked and back up all important data. Flashing requires a clean data wipe if coming from another ROM.</p>
+            <h3>Unlock Bootloader &amp; Back Up</h3>
+            <p>Ensure your bootloader is unlocked and back up all internal storage before wiping data.</p>
           </div>
         </div>
 
@@ -258,7 +332,7 @@
           <span class="step-num">02</span>
           <div>
             <h3>Boot Into Custom Recovery</h3>
-            <p>Install a compatible custom recovery for <code>begonia</code> and reboot into recovery mode.</p>
+            <p>Power off and hold <code>Power + Volume Up</code> to enter OrangeFox, PitchBlack, or TWRP recovery for <code>begonia</code>.</p>
           </div>
         </div>
 
@@ -266,9 +340,9 @@
           <span class="step-num">03</span>
           <div>
             <h3>Format Data &amp; Sideload ROM</h3>
-            <p>Format Data / wipe cache, enable ADB Sideload in recovery, and flash the ReforgeOS zip from your PC:</p>
+            <p>Format Data (type <code>yes</code>) if coming from another ROM base, start ADB Sideload in recovery, and flash:</p>
             <div class="code-row">
-              <code id="cmd-sideload">adb sideload ReforgeOS-begonia.zip</code>
+              <code id="cmd-sideload">adb sideload Dumpuseros-1.0-LunarisRepack-begonia.zip</code>
               <button class="copy-btn" data-copy="cmd-sideload">Copy</button>
             </div>
           </div>
@@ -277,8 +351,8 @@
         <div class="step-card glass">
           <span class="step-num">04</span>
           <div>
-            <h3>Optional: Flash GApps &amp; Reboot</h3>
-            <p>ReforgeOS is Vanilla. If you want Google Play Services, reboot recovery once and sideload an Android 16 GApps package, then reboot to system.</p>
+            <h3>GApps (Vanilla Builds) &amp; First Boot</h3>
+            <p>For Vanilla builds, reboot recovery once and sideload Android 16 GApps if desired. Repack builds with GMS already include Google services—just reboot to system.</p>
           </div>
         </div>
       </div>
@@ -287,9 +361,10 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span><strong>ReforgeOS</strong> &bull; Legacy hardware, forged anew.</span>
+      <span><strong>ReforgeOS</strong> &bull; Android 16 (Dumpuseros) &rarr; Android 17 (ReforgeOS)</span>
       <div class="footer-links">
         <a href="https://github.com/ReforgeOS" target="_blank" rel="noopener">Organization</a>
+        <a href="https://github.com/hecker3432/dumpster-begonia" target="_blank" rel="noopener">Build Repo</a>
         <a href="https://github.com/hecker3432/dumpster-begonia/releases" target="_blank" rel="noopener">Releases</a>
       </div>
     </div>
