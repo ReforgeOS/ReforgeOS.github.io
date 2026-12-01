@@ -164,7 +164,7 @@
         : `Latest release ${data.tag_name} is ready to download.`;
 
       if (data.body && data.body.trim()) {
-        notesEl.textContent = data.body.trim().slice(0, 360);
+        notesEl.textContent = data.body.trim().slice(0, 1200);
         notesEl.hidden = false;
       }
 
@@ -173,6 +173,9 @@
       if (zipAsset) {
         primaryBtn.href = zipAsset.browser_download_url;
         primaryBtn.textContent = `Download ${zipAsset.name}`;
+      } else if (data.html_url) {
+        primaryBtn.href = data.html_url;
+        primaryBtn.textContent = `Open Release ${data.tag_name || ''}`.trim();
       }
 
       assetsEl.replaceChildren();
