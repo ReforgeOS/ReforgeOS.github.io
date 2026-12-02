@@ -130,87 +130,176 @@
     });
   });
 
-  // Safe GitHub Releases lookup (handles prereleases and avoids innerHTML injection)
-  async function loadLatestRelease() {
+  function safeHref(raw, allowRelative = false) {
+    if (typeof raw !== 'string') return '#';
+    const val = raw.trim();
+    if (val.startsWith('https://') || val.startsWith('http://')) return val;
+    if (allowRelative && (val.startsWith('assets/') || val.startsWith('./assets/') || val.startsWith('data:image/'))) {
+      return val;
+    }
+    return '#';
+  }
+
+  function renderDownloadConfig(dl) {
+    if (!dl || typeof dl !== 'object') return;
     const tagEl = document.getElementById('dl-tag');
     const summaryEl = document.getElementById('dl-summary');
     const notesEl = document.getElementById('dl-notes');
     const assetsEl = document.getElementById('dl-assets');
     const primaryBtn = document.getElementById('dl-primary');
+    const hfBtn = document.getElementById('dl-hf-repo');
+    const srcBtn = document.getElementById('dl-source-repo');
 
-    try {
-      let data = null;
-      const latestRes = await fetch('https://api.github.com/repos/hecker3432/dumpster-begonia/releases/latest');
-      if (latestRes.ok) {
-        data = await latestRes.json();
-      } else {
-        const listRes = await fetch('https://api.github.com/repos/hecker3432/dumpster-begonia/releases?per_page=1');
-        if (listRes.ok) {
-          const list = await listRes.json();
-          if (Array.isArray(list) && list.length > 0) {
-            data = list[0];
-          }
-        }
-      }
-
-      if (!data) throw new Error('No release published yet');
-
-      tagEl.textContent = data.tag_name || 'Latest';
+    if (tagEl && dl.tag) {
+      tagEl.textContent = dl.tag;
       tagEl.classList.add('active');
-
-      const published = data.published_at ? new Date(data.published_at).toLocaleDateString() : '';
-      summaryEl.textContent = published
-        ? `Latest release ${data.tag_name} published on ${published}.`
-        : `Latest release ${data.tag_name} is ready to download.`;
-
-      if (data.body && data.body.trim()) {
-        notesEl.textContent = data.body.trim().slice(0, 1200);
+    }
+    if (summaryEl && dl.summary) summaryEl.textContent = dl.summary;
+    if (notesEl) {
+      if (dl.notes && dl.notes.trim()) {
+        notesEl.textContent = dl.notes.trim();
         notesEl.hidden = false;
+      } else {
+        notesEl.hidden = true;
       }
-
-      const assets = data.assets || [];
-      const zipAsset = assets.find((a) => a.name.endsWith('.zip') || a.name.endsWith('.tar.zst'));
-      if (zipAsset) {
-        primaryBtn.href = zipAsset.browser_download_url;
-        primaryBtn.textContent = `Download ${zipAsset.name}`;
-      } else if (data.html_url) {
-        primaryBtn.href = data.html_url;
-        primaryBtn.textContent = `Open Release ${data.tag_name || ''}`.trim();
-      }
-
+    }
+    if (primaryBtn && dl.primaryUrl) {
+      primaryBtn.href = safeHref(dl.primaryUrl);
+      primaryBtn.textContent = dl.primaryLabel || 'Download Latest';
+    }
+    if (hfBtn && dl.hfRepoUrl) {
+      hfBtn.href = safeHref(dl.hfRepoUrl);
+    }
+    if (srcBtn && dl.repoUrl) {
+      srcBtn.href = safeHref(dl.repoUrl);
+    }
+    if (assetsEl && Array.isArray(dl.links)) {
       assetsEl.replaceChildren();
-      assets.forEach((asset) => {
+      dl.links.forEach((item) => {
+        if (!item || !item.url) return;
         const row = document.createElement('div');
         row.className = 'asset-item';
 
         const nameSpan = document.createElement('span');
         nameSpan.className = 'asset-name';
-        nameSpan.textContent = asset.name;
+        nameSpan.textContent = item.name || item.url;
 
         const rightWrap = document.createElement('div');
         rightWrap.className = 'asset-actions';
 
-        const metaSpan = document.createElement('span');
-        metaSpan.className = 'asset-meta';
-        const mb = (asset.size / (1024 * 1024)).toFixed(1);
-        metaSpan.textContent = `${mb} MB`;
+        if (item.meta) {
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'asset-meta';
+          metaSpan.textContent = item.meta;
+          rightWrap.appendChild(metaSpan);
+        }
 
         const dlLink = document.createElement('a');
         dlLink.className = 'btn secondary small';
-        dlLink.href = asset.browser_download_url;
+        dlLink.href = safeHref(item.url);
         dlLink.target = '_blank';
         dlLink.rel = 'noopener';
         dlLink.textContent = 'Download';
 
-        rightWrap.append(metaSpan, dlLink);
+        rightWrap.appendChild(dlLink);
         row.append(nameSpan, rightWrap);
         assetsEl.appendChild(row);
       });
-    } catch {
-      tagEl.textContent = 'Incubating';
-      summaryEl.textContent = 'Automated cloud & local builds are in development under Dumpuseros (begonia). Check GitHub Releases or the repo for the latest scripts and repacks.';
     }
   }
 
-  loadLatestRelease();
+  function renderAnnouncements(items) {
+    const listEl = document.getElementById('announcements-list');
+    if (!listEl || !Array.isArray(items)) return;
+    listEl.replaceChildren();
+
+    if (items.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-state';
+      empty.textContent = 'No announcements published yet.';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    items.forEach((item) => {
+      if (!item) return;
+      const card = document.createElement('article');
+      card.className = 'announcement-card glass';
+
+      const top = document.createElement('div');
+      top.className = 'announcement-top';
+
+      const titleWrap = document.createElement('div');
+      if (item.badge) {
+        const badge = document.createElement('span');
+        badge.className = 'status-badge active';
+        badge.textContent = item.badge;
+        titleWrap.appendChild(badge);
+      }
+      const h3 = document.createElement('h3');
+      h3.textContent = item.title || 'Announcement';
+      titleWrap.appendChild(h3);
+
+      const dateEl = document.createElement('time');
+      dateEl.className = 'announcement-date';
+      if (item.date) {
+        dateEl.dateTime = item.date;
+        dateEl.textContent = item.date;
+      }
+
+      top.append(titleWrap, dateEl);
+
+      const body = document.createElement('p');
+      body.textContent = item.body || '';
+
+      card.append(top, body);
+      listEl.appendChild(card);
+    });
+  }
+
+  function renderScreenshots(items) {
+    const gridEl = document.getElementById('screenshots-grid');
+    if (!gridEl || !Array.isArray(items) || items.length === 0) return;
+    gridEl.replaceChildren();
+
+    items.forEach((shot) => {
+      if (!shot || !shot.src) return;
+      const fig = document.createElement('figure');
+      fig.className = 'shot-card glass';
+
+      const img = document.createElement('img');
+      img.src = safeHref(shot.src, true);
+      img.alt = shot.alt || shot.caption || 'ReforgeOS screenshot';
+      img.loading = 'lazy';
+
+      const cap = document.createElement('figcaption');
+      cap.textContent = shot.caption || '';
+
+      fig.append(img, cap);
+      gridEl.appendChild(fig);
+    });
+  }
+
+  async function loadSiteConfig() {
+    try {
+      const localPreview = localStorage.getItem('reforge_preview_config');
+      if (localPreview) {
+        const parsed = JSON.parse(localPreview);
+        renderDownloadConfig(parsed.download);
+        renderAnnouncements(parsed.announcements);
+        renderScreenshots(parsed.screenshots);
+        return;
+      }
+      const res = await fetch(`./data/site-config.json?ts=${Date.now()}`);
+      if (!res.ok) return;
+      const cfg = await res.json();
+      renderDownloadConfig(cfg.download);
+      renderAnnouncements(cfg.announcements);
+      renderScreenshots(cfg.screenshots);
+    } catch {
+      // Keep static fallback HTML intact
+    }
+  }
+
+  loadSiteConfig();
 })();

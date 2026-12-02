@@ -1,0 +1,76 @@
+{
+  "download": {
+    "tag": "v1.1",
+    "summary": "Dumpuseros v1.1 (Android 16 • GMS included • Clean EROFS & SELinux) — 2.60 GiB.",
+    "notes": "Dumpuseros v1.1 for Xiaomi Redmi Note 8 Pro (begonia):\n• Custom dumpster-themed boot animation & DumpuserosWidgets\n• Settings About Phone updated to Dumpuseros Version (1.1-Dumpuseros)\n• Maintainer updated to Harshit Sharma\n• SHA-256: 2b145c16ab5323b59d2192bf9dd5946109a0ec37bb5a04407526a46e8e481ad5",
+    "primaryLabel": "Download Dumpuseros v1.1",
+    "primaryUrl": "https://huggingface.co/datasets/hecker3432/dumpuser-begonia/resolve/main/Dumpuseros-1.1-begonia-UNOFFICIAL.zip",
+    "repoUrl": "https://github.com/hecker3432/dumpster-begonia",
+    "hfRepoUrl": "https://huggingface.co/datasets/hecker3432/dumpuser-begonia",
+    "links": [
+      {
+        "name": "Dumpuseros-1.1-begonia-UNOFFICIAL.zip",
+        "meta": "2.60 GiB • Hugging Face CDN",
+        "url": "https://huggingface.co/datasets/hecker3432/dumpuser-begonia/resolve/main/Dumpuseros-1.1-begonia-UNOFFICIAL.zip"
+      }
+    ]
+  },
+  "announcements": [
+    {
+      "id": "dumpuseros-v1-1",
+      "title": "Dumpuseros v1.1 Released for Redmi Note 8 Pro (begonia)",
+      "date": "2026-12-01",
+      "badge": "Release",
+      "body": "Dumpuseros v1.1 (Android 16, GMS included) is now live on Hugging Face. Includes the custom dumpster boot animation, DumpuserosWidgets, DumpuserosSettingsBrandOverlay, and Harshit Sharma maintainer branding."
+    },
+    {
+      "id": "roadmap-a17",
+      "title": "Project Roadmap: Dumpuseros -> ReforgeOS",
+      "date": "2026-12-01",
+      "badge": "Roadmap",
+      "body": "Android 16 releases continue under Dumpuseros while upstream Android 17 device bring-up matures. Once Android 17 arrives on begonia, builds will ship directly under ReforgeOS."
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/bootanim.jpg",
+      "alt": "Dumpuseros v1.1 custom dumpster boot animation frame",
+      "caption": "Boot Animation (Dumpuseros v1.1)"
+    },
+    {
+      "src": "assets/screenshots/home.jpg",
+      "alt": "Dumpuseros homescreen running on Redmi Note 8 Pro",
+      "caption": "Homescreen & Live Wallpaper"
+    },
+    {
+      "src": "assets/screenshots/drawer.jpg",
+      "alt": "App drawer with Material theming on Redmi Note 8 Pro",
+      "caption": "App Drawer & Monet Theme"
+    },
+    {
+      "src": "assets/screenshots/settings.jpg",
+      "alt": "System settings on Redmi Note 8 Pro",
+      "caption": "Android 16 Settings"
+    },
+    {
+      "src": "assets/screenshots/about.jpg",
+      "alt": "About phone showing Dumpuseros Version 1.1-Dumpuseros on Redmi Note 8 Pro",
+      "caption": "About Phone (Dumpuseros 1.1)"
+    },
+    {
+      "src": "assets/screenshots/android-version.jpg",
+      "alt": "Android version details showing begonia hardware specs and maintainer Harshit Sharma",
+      "caption": "Android 16 Details & Device Info"
+    },
+    {
+      "src": "assets/screenshots/dolby-atmos.jpg",
+      "alt": "Dolby Atmos audio panel running on Redmi Note 8 Pro",
+      "caption": "Dolby Atmos"
+    },
+    {
+      "src": "assets/screenshots/dolby-equalizer.jpg",
+      "alt": "Dolby Atmos 10/15/20 band interactive equalizer on Redmi Note 8 Pro",
+      "caption": "Dolby Equalizer (10-20 Bands)"
+    }
+  ]
+}

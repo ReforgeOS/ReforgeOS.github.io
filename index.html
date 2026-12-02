@@ -34,6 +34,7 @@
       <nav class="tabs" role="tablist" aria-label="Primary Navigation">
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">Home</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="features">Features</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="announcements">Announcements</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="screenshots">Screenshots</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="devices">Devices</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="downloads">Downloads</button>
@@ -220,6 +221,39 @@
       </div>
     </section>
 
+    <!-- ANNOUNCEMENTS TAB -->
+    <section id="tab-announcements" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <span class="eyebrow">Updates &amp; Changelogs</span>
+        <h2>Announcements</h2>
+        <p>Latest build notices, milestones, and roadmap updates from the ReforgeOS team.</p>
+      </div>
+
+      <div id="announcements-list" class="announcements-list">
+        <article class="announcement-card glass">
+          <div class="announcement-top">
+            <div>
+              <span class="status-badge active">Release</span>
+              <h3>Dumpuseros v1.1 Released for Redmi Note 8 Pro (<code>begonia</code>)</h3>
+            </div>
+            <time class="announcement-date" datetime="2026-12-01">2026-12-01</time>
+          </div>
+          <p>Dumpuseros v1.1 (Android 16, GMS included) is now live on Hugging Face. Includes the custom dumpster boot animation, DumpuserosWidgets, DumpuserosSettingsBrandOverlay, and Harshit Sharma maintainer branding.</p>
+        </article>
+
+        <article class="announcement-card glass">
+          <div class="announcement-top">
+            <div>
+              <span class="status-badge">Roadmap</span>
+              <h3>Project Roadmap: Dumpuseros &rarr; ReforgeOS</h3>
+            </div>
+            <time class="announcement-date" datetime="2026-12-01">2026-12-01</time>
+          </div>
+          <p>Android 16 releases continue under Dumpuseros while upstream Android 17 device bring-up matures. Once Android 17 arrives on begonia, builds will ship directly under ReforgeOS.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- SCREENSHOTS TAB -->
     <section id="tab-screenshots" class="tab-panel" role="tabpanel" hidden>
       <div class="section-head">
@@ -228,7 +262,7 @@
         <p>Captured directly from Redmi Note 8 Pro running Dumpuseros (Android 16).</p>
       </div>
 
-      <div class="screenshots-grid">
+      <div id="screenshots-grid" class="screenshots-grid">
         <figure class="shot-card glass">
           <img src="assets/screenshots/bootanim.jpg" alt="Dumpuseros v1.1 custom dumpster boot animation frame" loading="lazy" />
           <figcaption>Boot Animation (Dumpuseros v1.1)</figcaption>
@@ -335,19 +369,36 @@
             <span class="device-oem">Xiaomi Redmi Note 8 Pro</span>
             <h3>Dumpuseros / ReforgeOS for <code>begonia</code></h3>
           </div>
-          <span id="dl-tag" class="status-badge">Checking...</span>
+          <span id="dl-tag" class="status-badge active">v1.1</span>
         </div>
 
-        <p id="dl-summary" class="dl-summary">Fetching release metadata from GitHub...</p>
+        <p id="dl-summary" class="dl-summary">Dumpuseros v1.1 (Android 16 &bull; GMS included &bull; Clean EROFS &amp; SELinux) &mdash; 2.60 GiB.</p>
 
-        <div id="dl-notes" class="dl-notes" hidden></div>
-        <div id="dl-assets" class="assets-list"></div>
+        <div id="dl-notes" class="dl-notes">Dumpuseros v1.1 for Xiaomi Redmi Note 8 Pro (begonia):
+• Custom dumpster-themed boot animation &amp; DumpuserosWidgets
+• Settings About Phone updated to Dumpuseros Version (1.1-Dumpuseros)
+• Maintainer updated to Harshit Sharma
+• SHA-256: 2b145c16ab5323b59d2192bf9dd5946109a0ec37bb5a04407526a46e8e481ad5</div>
+        <div id="dl-assets" class="assets-list">
+          <div class="asset-item">
+            <span class="asset-name">Dumpuseros-1.1-begonia-UNOFFICIAL.zip</span>
+            <div class="asset-actions">
+              <span class="asset-meta">2.60 GiB &bull; Hugging Face CDN</span>
+              <a class="btn secondary small" href="https://huggingface.co/datasets/hecker3432/dumpuser-begonia/resolve/main/Dumpuseros-1.1-begonia-UNOFFICIAL.zip" target="_blank" rel="noopener">
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
 
         <div class="dl-footer">
-          <a id="dl-primary" class="btn primary" href="https://github.com/hecker3432/dumpster-begonia/releases" target="_blank" rel="noopener">
-            Open GitHub Releases
+          <a id="dl-primary" class="btn primary" href="https://huggingface.co/datasets/hecker3432/dumpuser-begonia/resolve/main/Dumpuseros-1.1-begonia-UNOFFICIAL.zip" target="_blank" rel="noopener">
+            Download Dumpuseros v1.1
           </a>
-          <a class="btn secondary" href="https://github.com/hecker3432/dumpster-begonia" target="_blank" rel="noopener">
+          <a id="dl-hf-repo" class="btn secondary" href="https://huggingface.co/datasets/hecker3432/dumpuser-begonia" target="_blank" rel="noopener">
+            Hugging Face Repo
+          </a>
+          <a id="dl-source-repo" class="btn secondary" href="https://github.com/hecker3432/dumpster-begonia" target="_blank" rel="noopener">
             Source &amp; Build Scripts
           </a>
         </div>
